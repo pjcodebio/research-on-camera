@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Generate the voice and the images | Research on camera</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="voice-images">
+<main><div class="wrap">
+  <div class="hero">
+    <div class="kicker">Workshop 2 of 4</div>
+    <h1>Generate the voice and the images</h1>
+    <p class="lede">Your script becomes sound and pictures. The thinking was done in step 1. This step is execution: break the script into scenes, generate a voiceover, generate one image per scene.</p>
+    <div class="facts">
+      <div class="fact"><small>Time</small><strong>About 60 minutes</strong></div>
+      <div class="fact"><small>You need</small><strong>Your script, a chatbot, a free ElevenLabs account</strong></div>
+      <div class="fact"><small>You leave with</small><strong>One audio file and 5 to 10 images</strong></div>
+    </div>
+    <div class="core"><small>The one idea</small>The tool is fast. The taste is yours. Generate, judge, refine.</div>
+  </div>
+
+  <section class="step" id="scenes">
+    <span class="num">1</span>
+    <h2>Break the script into scenes</h2>
+    <p>A script is a wall of words. To make a video you need to know, for each chunk, what is on screen. That list is a scene breakdown, and a chatbot is good at a first pass.</p>
+    <div class="prompt"><span class="label">Scene breakdown prompt</span>Break this 60 second script into scenes of 3 to 6 seconds each.
+
+For each scene give me:
+1. the voiceover line
+2. a one line description of what is visually on screen
+3. whether it is a talking head shot, a generated image, or simple text on screen
+4. an image prompt I could paste into an image generator
+
+Avoid generic visuals such as "a scientist in a lab". Be concrete and specific to my topic.
+
+Script:
+"[paste your script]"</div>
+    <p>Here is one scene from a real breakdown, for a reel about glycation (sugar damage to proteins as we age):</p>
+    <div class="card">
+      <small style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Scene 1, 0 to 5 s, the hook</small>
+      <p><b>Voiceover:</b> "You know how a steak browns in the pan? That exact same reaction is happening inside your body right now, just slower."</p>
+      <p><b>Visual:</b> extreme close-up of a steak searing in a pan, edges caramelising, fine steam rising. Warm amber tones.</p>
+      <p><b>Image prompt:</b> macro shot of a steak searing in a cast-iron pan, golden-brown crust forming, wisps of steam, warm amber light, shallow depth of field</p>
+    </div>
+    <div class="note warn"><p><strong>React critically, exactly as with the script.</strong> The chatbot does not know what looks good. It gives you a starting list and you make the calls. Which scenes truly need a generated image? Which would be clearer as three words of text on screen?</p></div>
+  </section>
+
+  <section class="step" id="voice">
+    <span class="num">2</span>
+    <h2>Generate the voiceover with ElevenLabs</h2>
+    <p>Create a free account at <a href="https://elevenlabs.io" rel="noopener">elevenlabs.io</a> and open <b>Text to Speech</b> in the left menu.</p>
+    <div class="note warn"><p><strong>Read this before you click anything.</strong> The free plan gives you only a few minutes of audio per month (roughly 8 to 10 at the time of writing), and every click on Generate uses some of it. Get your text right first, then generate. Check the licence terms of the free plan before you publish a video that uses the voice.</p></div>
+    <figure>
+      <div class="shot">
+        <img src="img/elevenlabs-text-to-speech.jpg" alt="ElevenLabs Text to Speech screen with a script pasted on the left and voice settings on the right" width="1169" height="569" loading="lazy">
+        <span class="pin" style="left:2.2%;top:9%">1</span>
+        <span class="pin" style="left:97%;top:41%">2</span>
+        <span class="pin" style="left:97%;top:57%">3</span>
+        <span class="pin" style="left:66%;top:74%">4</span>
+        <span class="pin" style="left:55%;top:88%">5</span>
+      </div>
+      <ol class="pins">
+        <li><b>Paste your text.</b> Short lines, one thought per line.</li>
+        <li><b>Voice.</b> Click to open the voice library and pick one.</li>
+        <li><b>Model.</b> Leave the default multilingual model. It handles English, German and many other languages.</li>
+        <li><b>Speed and stability.</b> Lower stability gives a more expressive, less predictable read. Start in the middle.</li>
+        <li><b>Generate speech.</b> The character counter next to it shows how much of your allowance this text uses.</li>
+      </ol>
+    </figure>
+
+    <h3>Pick a voice that fits your audience</h3>
+    <p>In the voice library, filter by language, accent and category, then press play on a few. A light social reel wants a different voice from a serious explainer. This is the same audience and tone decision you made for the script.</p>
+    <figure>
+      <img src="img/elevenlabs-voice-library.jpg" alt="ElevenLabs voice library with filters for language and category on the left and a list of voices with play buttons" width="1217" height="593" loading="lazy">
+      <figcaption>Filters on the left, search at the top. Hover a voice to preview it, then click <b>Use</b>. Previewing voices does not use your allowance.</figcaption>
+    </figure>
+
+    <h3>Punctuation is your director</h3>
+    <p>The typical tell of an AI voice is that it rushes and flattens the emphasis. You fix that in the text, not in the settings.</p>
+    <div class="grid2">
+      <div class="card"><h3 style="color:var(--bad)">Rushed</h3><p style="font-family:var(--serif)">That exact same chemical reaction is happening inside your body right now just slower, a lot slower, and it's called glycation.</p></div>
+      <div class="card"><h3 style="color:var(--good)">Paced</h3><p style="font-family:var(--serif)">That exact same chemical reaction is happening inside your body right now.<br><br>Just slower.<br>A lot slower.<br><br>It's called glycation.</p></div>
+    </div>
+    <ul class="do">
+      <li>A comma buys a short pause. A full stop lands harder.</li>
+      <li>A blank line gives a real breath between ideas.</li>
+      <li>Spell out what the voice misreads: "PM 2.5" as "P M two point five", acronyms with spaces, unusual names phonetically.</li>
+    </ul>
+    <div class="note try"><p><strong>Learn the loop on a small piece.</strong> Take two or three lines of your script. Generate, listen, fix the text, generate once more. When you understand how the text steers the voice, generate the whole script in one go and click the download arrow to save the MP3.</p></div>
+  </section>
+
+  <section class="step" id="images">
+    <span class="num">3</span>
+    <h2>Generate one image per scene</h2>
+    <p>A good image prompt works like a good script brief: vague in, generic out. Compare.</p>
+    <div class="grid2">
+      <div class="prompt" data-nocopy style="margin:0"><span class="label">Lazy</span>a picture of DNA</div>
+      <div class="prompt" data-nocopy style="margin:0"><span class="label">Specific</span>a single strand of DNA glowing softly against a dark background, cinematic, shallow depth of field, scientific but warm, vertical 9:16, no text</div>
+    </div>
+    <h3 style="margin-top:28px">The four ingredients</h3>
+    <div class="grid2">
+      <div class="card"><h3>Subject</h3><p>What is literally in the frame.</p></div>
+      <div class="card"><h3>Style</h3><p>Photo, flat illustration, 3D render, watercolour, cinematic.</p></div>
+      <div class="card"><h3>Composition</h3><p>Close-up or wide. Vertical 9:16 for a reel, horizontal 16:9 for a website.</p></div>
+      <div class="card"><h3>Mood and light</h3><p>Warm, clinical, hopeful, dark background, soft daylight.</p></div>
+    </div>
+
+    <h3 style="margin-top:28px">Build an image prompt</h3>
+    <div class="card builder" data-out="built-img" data-tpl="tpl-img">
+      <label>Subject</label>
+      <input data-f="subject" data-empty="subject" placeholder="e.g. a clay cooking stove with smoke rising in a small kitchen">
+      <label>Style</label>
+      <select data-f="style"><option>photorealistic</option><option>flat vector illustration with a limited colour palette</option><option>soft 3D render</option><option>hand-drawn watercolour illustration</option><option>cinematic macro photography</option></select>
+      <label>Composition</label>
+      <select data-f="comp"><option>vertical 9:16, subject centred, close-up</option><option>vertical 9:16, wide shot with empty space at the top for a title</option><option>horizontal 16:9, wide shot</option><option>horizontal 16:9, close-up with shallow depth of field</option></select>
+      <label>Mood and light</label>
+      <input data-f="mood" data-empty="mood and light" placeholder="e.g. warm morning light, calm, hopeful">
+    </div>
+    <script type="text/plain" id="tpl-img">{subject}, {style}, {comp}, {mood}. No text, no letters, no labels in the image.</script>
+    <div class="prompt" id="built-img"></div>
+
+    <h3 style="margin-top:28px">Where to click</h3>
+    <p>In ChatGPT, click the <b>+</b> in the message box and choose <b>Create image</b>, then paste your prompt. Gemini works the same way with its own image tool. Free accounts are limited to a few images per day, so write the prompt carefully first.</p>
+    <figure>
+      <div class="shot">
+        <img src="img/chatgpt-create-image-menu.jpg" alt="ChatGPT message box with the plus menu open, showing the Create image option" width="885" height="413" loading="lazy">
+        <span class="pin" style="left:3%;top:28%">1</span>
+        <span class="pin" style="left:30%;top:59%">2</span>
+      </div>
+      <figcaption><b>1</b> Open the plus menu. <b>2</b> Choose Create image.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/chatgpt-image-prompt.jpg" alt="ChatGPT message box in Create image mode with a detailed image prompt typed in" width="885" height="240" loading="lazy">
+      <figcaption>The prompt for scene 1, with subject, style, light, composition and format.</figcaption>
+    </figure>
+    <figure style="max-width:330px">
+      <img src="img/example-generated-steak.jpg" alt="AI generated image of a steak searing in a cast-iron pan with steam rising" width="720" height="1290" loading="lazy">
+      <figcaption>The result from the workshop, generated with Gemini. A vertical image, ready for a reel. This image is AI generated.</figcaption>
+    </figure>
+    <div class="note tip"><p><strong>Tools helping you use tools.</strong> You do not have to write image prompts by hand. Give the chatbot a scene and ask for an image prompt with subject, style, composition and mood. You already did this in the scene breakdown.</p></div>
+
+    <h3 style="margin-top:28px">Three honest limits</h3>
+    <div class="grid3">
+      <div class="card"><h3>Consistency is hard</h3><p>Five images made separately will not match. Write one fixed style sentence and paste it at the end of every prompt, and generate all images in the same conversation.</p></div>
+      <div class="card"><h3>It looks right, it is not right</h3><p>A generated cell is decoration, not a diagram. Treat generated images as mood and b-roll, never as evidence. Real figures come from your real data.</p></div>
+      <div class="card"><h3>Text comes out garbled</h3><p>Do not generate labels, titles or logos. Add all text later in the editing step.</p></div>
+    </div>
+    <div class="note warn"><p><strong>Be careful with people.</strong> Generated images of patients, communities or study sites can reinforce stereotypes and can be mistaken for real photographs. For global health topics, prefer objects, places without identifiable people, abstract visuals, or real photos you have the rights and the consent to use.</p></div>
+  </section>
+
+  <section class="step" id="done">
+    <span class="num">4</span>
+    <h2>Ready for the next step?</h2>
+    <ul class="check" data-final>
+      <li><label><input type="checkbox"><span>I have a scene breakdown and I removed the generic visuals.</span></label></li>
+      <li><label><input type="checkbox"><span>I tested the voice on two or three lines before generating everything.</span></label></li>
+      <li><label><input type="checkbox"><span>I downloaded the full voiceover as an audio file.</span></label></li>
+      <li><label><input type="checkbox"><span>I generated images for my key scenes with one shared style sentence.</span></label></li>
+      <li><label><input type="checkbox"><span>Nothing in my images pretends to be data or a real person.</span></label></li>
+      <li><label><input type="checkbox"><span>Everything is saved in one folder, ready for editing.</span></label></li>
+    </ul>
+    <p class="progress" data-progress="main"></p>
+  </section>
+
+  <nav class="pager"><a href="scripting.html"><small>Back, workshop 1</small>Write the script</a><a class="next" href="filming.html"><small>Next, workshop 3</small>Film yourself with a phone</a></nav>
+</div></main>
+<footer><div class="wrap">Video workshop series, Heidelberg Institute for Global Health, 2026. ElevenLabs, ChatGPT and Gemini are products of their respective owners; screenshots are shown for teaching purposes.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

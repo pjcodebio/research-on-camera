@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Edit in DaVinci Resolve | Research on camera</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="editing">
+<main><div class="wrap">
+  <div class="hero">
+    <div class="kicker">Workshop 4 of 4</div>
+    <h1>Edit in DaVinci Resolve</h1>
+    <p class="lede">DaVinci Resolve is a professional editor with a free version that does everything you need. It looks intimidating because it can do a thousand things. You will use six of them.</p>
+    <div class="facts">
+      <div class="fact"><small>Time</small><strong>About 90 minutes the first time</strong></div>
+      <div class="fact"><small>You need</small><strong>Resolve installed, your clip, your images</strong></div>
+      <div class="fact"><small>You leave with</small><strong>A finished MP4 you can post</strong></div>
+    </div>
+    <div class="core"><small>The whole workflow</small>Import. Cut the mistakes. Cover the cuts. Subtitles. Check the sound. Export.</div>
+  </div>
+
+  <section class="step" id="setup">
+    <span class="num">1</span>
+    <h2>Set up once</h2>
+    <ol class="do">
+      <li>Download <b>DaVinci Resolve</b> (the free one, not "Studio") from <a href="https://www.blackmagicdesign.com/products/davinciresolve" rel="noopener">blackmagicdesign.com</a>. It is a large download, so start it early.</li>
+      <li>Put your clip, your voiceover and your images in <b>one folder</b>, somewhere it can stay, for example Documents.</li>
+      <li>Open Resolve, click <b>New Project</b>, give it a name.</li>
+    </ol>
+    <div class="note warn"><p><strong>Do not move or rename files after importing them.</strong> Resolve does not copy your media into the project. It remembers where the files are. Move them, and you get a red "Media Offline" screen.</p></div>
+  </section>
+
+  <section class="step" id="tour">
+    <span class="num">2</span>
+    <h2>Find your way around</h2>
+    <p>Along the bottom of the window is a row of icons. These are the <b>pages</b>, one for each stage of work. You only need two: <b>Edit</b> (the middle one) and <b>Deliver</b> (the rocket, far right).</p>
+    <figure>
+      <div class="shot">
+        <img src="img/resolve-media-pool.jpg" alt="DaVinci Resolve Edit page with imported clips in the media pool, an empty viewer and an empty timeline" width="1800" height="1075" loading="lazy">
+        <span class="pin" style="left:13%;top:22%">1</span>
+        <span class="pin" style="left:50%;top:32%">2</span>
+        <span class="pin" style="left:50%;top:80%">3</span>
+        <span class="pin" style="left:46%;top:97%">4</span>
+      </div>
+      <ol class="pins">
+        <li><b>Media Pool.</b> Everything you imported: clips, images, audio.</li>
+        <li><b>Viewer.</b> Shows the frame under the playhead.</li>
+        <li><b>Timeline.</b> Where the video is assembled, left to right.</li>
+        <li><b>Page buttons.</b> Edit is highlighted here. The rocket on the right is Deliver.</li>
+      </ol>
+    </figure>
+    <ol class="do">
+      <li>Go to the <b>Edit</b> page.</li>
+      <li>Drag your files from Finder or Explorer into the Media Pool.</li>
+      <li>If Resolve asks whether to change the project frame rate to match the clip, click <b>Change</b>.</li>
+      <li>Drag your talking head clip from the Media Pool down into the timeline.</li>
+    </ol>
+    <figure>
+      <img src="img/resolve-first-timeline.jpg" alt="DaVinci Resolve with one long clip on the timeline: a blue video track above a green audio track" width="1800" height="1075" loading="lazy">
+      <figcaption>One clip on the timeline. <b>Blue</b> is the picture (track V1), <b>green</b> is the sound (track A1). The red vertical line is the <b>playhead</b>: where you are in time. The panel on the right is the <b>Inspector</b>, where you change the size and position of the selected clip.</figcaption>
+    </figure>
+    <div class="note try"><p><strong>Press <kbd>Space</kbd>.</strong> You should see the picture move and hear the sound. Press <kbd>Space</kbd> again to stop. Press <kbd>Shift</kbd> + <kbd>Z</kbd> to fit the whole timeline in view. You are editing.</p></div>
+  </section>
+
+  <section class="step" id="cut">
+    <span class="num">3</span>
+    <h2>Cut the mistakes</h2>
+    <p>Your raw clip contains false starts, long pauses and repeated sentences. Editing a talking head is mostly removing them. The loop is always the same: find the start of the bad part, cut, find the end, cut, delete the middle.</p>
+    <ol class="do">
+      <li>Play until just before the mistake. Stop with <kbd>Space</kbd>. Nudge frame by frame with <kbd>&larr;</kbd> and <kbd>&rarr;</kbd>.</li>
+      <li>Press <kbd>Cmd</kbd> + <kbd>B</kbd> (Windows: <kbd>Ctrl</kbd> + <kbd>B</kbd>) to split the clip at the playhead.</li>
+      <li>Move to the end of the mistake, just before the good sentence starts. Split again.</li>
+      <li>Click the bad piece to select it and press <kbd>Shift</kbd> + <kbd>Delete</kbd>. This is a <b>ripple delete</b>: the piece disappears and everything after it slides left to close the gap.</li>
+    </ol>
+    <figure>
+      <img src="img/resolve-cuts.jpg" alt="DaVinci Resolve timeline where the long clip has been split into nine pieces, with short pieces marking the mistakes" width="1800" height="1075" loading="lazy">
+      <figcaption>The same clip after splitting. The short pieces are the mistakes and the pauses, ready to be selected and ripple deleted.</figcaption>
+    </figure>
+    <div class="grid2">
+      <div class="card"><h3>Cut on the silence</h3><p>Look at the green audio track. The waveform goes flat when you are not speaking. Cut in the flat part, a moment before the first word, so you never chop a syllable.</p></div>
+      <div class="card"><h3>Leave a breath</h3><p>Do not cut so tight that sentences collide. A quarter of a second of silence between sentences sounds human.</p></div>
+    </div>
+    <div class="note tip"><p><strong>This is why you paused while filming.</strong> The one second of stillness before and after each sentence is exactly where you cut now. <kbd>Cmd</kbd> + <kbd>Z</kbd> undoes anything, so cut boldly.</p></div>
+  </section>
+
+  <section class="step" id="broll">
+    <span class="num">4</span>
+    <h2>Cover the cuts with images</h2>
+    <p>Every cut in a talking head makes your face jump slightly. That is a <b>jump cut</b>. The classic fix is <b>b-roll</b>: an image placed on top that the viewer sees while your voice continues underneath. It hides the jump and shows what you are talking about.</p>
+    <ol class="do">
+      <li>Drag an image from the Media Pool into the empty space <b>above</b> your clip. Resolve creates a second video track, V2. Whatever is on the higher track is what the viewer sees.</li>
+      <li>Slide it so it sits over a cut, and over the words it illustrates.</li>
+      <li>Drag its left or right edge to make it shorter or longer. Three to five seconds is a good length.</li>
+      <li>If the image does not fill the frame, select it and raise <b>Zoom</b> in the Inspector.</li>
+      <li>For gentle movement on a still image, switch on <b>Dynamic Zoom</b> in the Inspector.</li>
+    </ol>
+    <figure>
+      <img src="img/resolve-broll-subtitles.jpg" alt="DaVinci Resolve timeline with a subtitle track at the top, three image clips on track V2, the talking head on V1 and audio on A1" width="1800" height="1075" loading="lazy">
+      <figcaption>A finished rough cut, read from top to bottom: <b>ST1</b> subtitles, <b>V2</b> three images covering cuts, <b>V1</b> the talking head, <b>A1</b> the sound. The subtitle appears in the viewer.</figcaption>
+    </figure>
+    <div class="note tip"><p><strong>Making the narrated explainer instead?</strong> Same idea, simpler. Drag your voiceover MP3 to the audio track, then line up your generated images on V1 one after another, each one under the sentence it belongs to.</p></div>
+    <p><b>Title or name on screen:</b> open <b>Effects</b> (top left), then Titles, and drag <b>Text</b> onto a track above everything else. Type your text in the Inspector.</p>
+  </section>
+
+  <section class="step" id="subtitles">
+    <span class="num">5</span>
+    <h2>Add subtitles</h2>
+    <p>Most people watch social video with the sound off. Subtitles are not optional, and they also make your video accessible. Do them last, after the cutting is finished, so the timing stays right.</p>
+    <div class="grid2">
+      <div class="card"><h3>You have a subtitle file (.srt)</h3><p>Menu <b>File</b>, <b>Import</b>, <b>Subtitle</b>. Then drag the file from the Media Pool to the start of the timeline. A subtitle track appears.</p></div>
+      <div class="card"><h3>You have nothing yet</h3><p>Right-click the track header area, <b>Add Subtitle Track</b>, then right-click on that track and add subtitles one by one. Fine for 60 seconds. Automatic transcription exists in the paid Studio version only.</p></div>
+    </div>
+    <p>Click any subtitle to correct its text in the Inspector. Always read every line: names, technical terms and numbers are where automatic captions go wrong.</p>
+    <div class="note tip"><p><strong>Free alternatives for automatic captions.</strong> Several editors and online tools can generate an .srt file from your exported video, usually with monthly limits on the free plan. Generate it there, then import it into Resolve as above.</p></div>
+  </section>
+
+  <section class="step" id="sound">
+    <span class="num">6</span>
+    <h2>Check the sound</h2>
+    <ul class="do">
+      <li>Open the <b>Mixer</b> (top right) and watch the meters while playing. Your voice should peak around -10 to -6 dB and <b>never reach the red</b>.</li>
+      <li>Too quiet or too loud? Each audio clip has a thin horizontal line across it. Drag it up or down.</li>
+      <li>Adding music? Put it on a second audio track and pull it far down. If you notice the music while someone speaks, it is too loud.</li>
+      <li>Only use music you have the rights to use.</li>
+    </ul>
+  </section>
+
+  <section class="step" id="export">
+    <span class="num">7</span>
+    <h2>Export the video</h2>
+    <p>Click the <b>rocket</b> at the bottom right to open the Deliver page.</p>
+    <figure>
+      <div class="shot">
+        <img src="img/resolve-deliver.jpg" alt="DaVinci Resolve Deliver page with render settings on the left, the viewer in the middle and the render queue on the right" width="1800" height="1075" loading="lazy">
+        <span class="pin" style="left:4%;top:20%">1</span>
+        <span class="pin" style="left:4%;top:46%">2</span>
+        <span class="pin" style="left:4%;top:62%">3</span>
+        <span class="pin" style="left:33%;top:93%">4</span>
+        <span class="pin" style="left:99%;top:37%">5</span>
+      </div>
+      <ol class="pins">
+        <li><b>File name and location.</b> Name the file and click Browse to choose where it is saved.</li>
+        <li><b>Format and codec.</b> Choose MP4 and H.264. It plays everywhere.</li>
+        <li><b>Resolution.</b> 1920 x 1080 for horizontal video. Tick "Use vertical resolution" for 1080 x 1920.</li>
+        <li><b>Add to Render Queue.</b> The job appears on the right.</li>
+        <li><b>Render All.</b> Wait for the bar to finish. Your video is in the folder you chose.</li>
+      </ol>
+    </figure>
+    <div class="note tip"><p><strong>Shortcut:</strong> menu <b>File</b>, <b>Quick Export</b>, choose H.264, and save. Good enough for almost everything.</p></div>
+    <div class="note warn"><p><strong>Subtitles missing in the exported file?</strong> In the render settings, scroll down to <b>Subtitle Settings</b>, tick <b>Export Subtitle</b> and choose <b>Burn into video</b>.</p></div>
+    <div class="note try"><p><strong>Watch the exported file once, start to finish, on your phone, before you send it to anyone.</strong> Sound on, then sound off.</p></div>
+  </section>
+
+  <section class="step" id="keys">
+    <span class="num">8</span>
+    <h2>The ten shortcuts that do the work</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Mac</th><th>Windows</th><th>What it does</th></tr>
+      <tr><td><kbd>Space</kbd></td><td><kbd>Space</kbd></td><td>Play and stop</td></tr>
+      <tr><td><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td>Play backwards, stop, play forwards. Press L twice for double speed.</td></tr>
+      <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Move one frame</td></tr>
+      <tr><td><kbd>&uarr;</kbd> <kbd>&darr;</kbd></td><td><kbd>&uarr;</kbd> <kbd>&darr;</kbd></td><td>Jump to the previous or next cut</td></tr>
+      <tr><td><kbd>Cmd</kbd> + <kbd>B</kbd></td><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Split the clip at the playhead</td></tr>
+      <tr><td><kbd>Shift</kbd> + <kbd>Delete</kbd></td><td><kbd>Shift</kbd> + <kbd>Backspace</kbd></td><td>Ripple delete: remove and close the gap</td></tr>
+      <tr><td><kbd>A</kbd></td><td><kbd>A</kbd></td><td>Back to the normal selection arrow</td></tr>
+      <tr><td><kbd>Shift</kbd> + <kbd>Z</kbd></td><td><kbd>Shift</kbd> + <kbd>Z</kbd></td><td>Fit the whole timeline in view</td></tr>
+      <tr><td><kbd>Cmd</kbd> + <kbd>Z</kbd></td><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
+      <tr><td><kbd>Cmd</kbd> + <kbd>S</kbd></td><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save</td></tr>
+    </table></div>
+    <h3>When something looks broken</h3>
+    <details><summary>Red screen saying "Media Offline"</summary><p>The file was moved, renamed or is on a drive that is not connected. Put it back, or right-click the clip in the Media Pool and choose <b>Relink Selected Clips</b>.</p></details>
+    <details><summary>Playback stutters</summary><p>Menu <b>Playback</b>, <b>Timeline Proxy Resolution</b>, <b>Half</b> or <b>Quarter</b>. This only lowers the preview quality, not the export.</p></details>
+    <details><summary>I hear nothing</summary><p>Check that the track is not muted (the <b>M</b> next to A1) and that the speaker icon above the timeline is not dimmed.</p></details>
+    <details><summary>My vertical phone clip has black bars at the sides</summary><p>The project is horizontal. Click the gear at the bottom right, <b>Master Settings</b>, tick <b>Use vertical resolution</b>, and save.</p></details>
+    <details><summary>A panel disappeared</summary><p>Menu <b>Workspace</b>, <b>Reset UI Layout</b>.</p></details>
+    <details><summary>The whole thing feels like too much</summary><p>Stay on the Edit page. Ignore Fusion, Color and Fairlight completely. Colour grading and effects are not what makes a research video good. A clear message, a clean voice and tidy cuts are.</p></details>
+  </section>
+
+  <section class="step" id="done">
+    <span class="num">9</span>
+    <h2>Before you publish</h2>
+    <ul class="check" data-final>
+      <li><label><input type="checkbox"><span>The first three seconds make someone want the fourth.</span></label></li>
+      <li><label><input type="checkbox"><span>No false starts or long pauses are left.</span></label></li>
+      <li><label><input type="checkbox"><span>Every jump cut is covered or feels intentional.</span></label></li>
+      <li><label><input type="checkbox"><span>I read every subtitle line.</span></label></li>
+      <li><label><input type="checkbox"><span>The voice is clear and never hits the red.</span></label></li>
+      <li><label><input type="checkbox"><span>Every claim and number is correct, and AI generated material is declared.</span></label></li>
+      <li><label><input type="checkbox"><span>Everyone who appears or is credited has agreed, and my co-authors or supervisor have seen it.</span></label></li>
+      <li><label><input type="checkbox"><span>I watched the exported file on my phone.</span></label></li>
+    </ul>
+    <p class="progress" data-progress="main"></p>
+    <div class="core" style="margin-top:26px"><small>You made a video</small>The second one takes half the time. Pick the next paper.</div>
+  </section>
+
+  <nav class="pager"><a href="filming.html"><small>Back, workshop 3</small>Film yourself</a><a class="next" href="index.html"><small>Done</small>Back to the overview</a></nav>
+</div></main>
+<footer><div class="wrap">Video workshop series, Heidelberg Institute for Global Health, 2026. DaVinci Resolve is a product of Blackmagic Design; screenshots are shown for teaching purposes and use illustrated placeholder footage.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

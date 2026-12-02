@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Write the script with AI | Research on camera</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="scripting">
+<main><div class="wrap">
+  <div class="hero">
+    <div class="kicker">Workshop 1 of 4</div>
+    <h1>Write the script with AI</h1>
+    <p class="lede">Scripting is the part everyone underestimates, and the part that decides whether the video works. A chatbot will help you write, but only after you have made four decisions it cannot make for you.</p>
+    <div class="facts">
+      <div class="fact"><small>Time</small><strong>About 45 minutes</strong></div>
+      <div class="fact"><small>You need</small><strong>A chatbot and an abstract of your work</strong></div>
+      <div class="fact"><small>You leave with</small><strong>A script you can read aloud in 60 seconds</strong></div>
+    </div>
+    <div class="core"><small>The one idea</small>The audience determines the script, not the paper.</div>
+  </div>
+
+  <section class="step" id="audience">
+    <span class="num">1</span>
+    <h2>Same finding, three scripts. Who is each one for?</h2>
+    <p>The three openings below describe exactly the same research on household air pollution. Read each one and guess the audience before you reveal it.</p>
+    <div class="guess">
+      <article>
+        <strong>Version A</strong>
+        <p>More than 2.5 billion people still cook over an open fire. And in those kitchens, small children are breathing smoke all day long: fine particles that go deep into the lungs and into the blood. It's one of the leading killers of children under five, and hardly anyone talks about it. Here's the frustrating part: we tried giving people better wood stoves. It didn't work.</p>
+        <div class="opts"><button class="opt" data-ok>General public</button><button class="opt">Funders and policy makers</button><button class="opt">Fellow researchers</button></div>
+        <div class="reveal"><b>General public.</b> No jargon, a concrete picture (a kitchen, a child), a number you can feel, and a small twist that makes you want the next sentence.</div>
+      </article>
+      <article>
+        <strong>Version B</strong>
+        <p>Household air pollution from solid fuels remains one of the largest preventable contributors to child mortality worldwide, yet remains under-addressed relative to its burden. The evidence on intervention is uncomfortable: improved biomass stoves have not delivered measurable health gains, because they do not reduce exposure below the threshold at which harm occurs. That reframes this as an energy access question as much as a health one.</p>
+        <div class="opts"><button class="opt">General public</button><button class="opt" data-ok>Funders and policy makers</button><button class="opt">Fellow researchers</button></div>
+        <div class="reveal"><b>Funders and policy makers.</b> What counts as interesting here is burden, what works, and where money should go. It ends on a decision, not on a method.</div>
+      </article>
+      <article>
+        <strong>Version C</strong>
+        <p>We report a significant association between household solid-fuel use and childhood pneumonia incidence, with a clear exposure-response gradient across PM2.5 tertiles. Effect estimates attenuate after adjustment for household wealth index, though the association persists. Residual confounding by nutritional status cannot be excluded, and ambient exposure remains an uncontrolled contributor.</p>
+        <div class="opts"><button class="opt">General public</button><button class="opt">Funders and policy makers</button><button class="opt" data-ok>Fellow researchers</button></div>
+        <div class="reveal"><b>Fellow researchers.</b> Method, effect sizes and caveats. The most precise version, and the one that reaches the fewest people.</div>
+      </article>
+    </div>
+    <h3 style="margin-top:28px">What actually changed between them</h3>
+    <div class="grid2">
+      <div class="card"><h3>Jargon level</h3><p>"Smoke" became "household air pollution from solid fuels" became "PM2.5 tertiles".</p></div>
+      <div class="card"><h3>What counts as interesting</h3><p>A child in a kitchen, a funding decision, or an exposure-response gradient.</p></div>
+      <div class="card"><h3>What is included and what is cut</h3><p>Only Version C keeps the caveats. Version A cuts almost everything.</p></div>
+      <div class="card"><h3>Tone and person</h3><p>"We tried", "the evidence is", "we report".</p></div>
+    </div>
+    <div class="note tip"><p><strong>None of these is the correct version.</strong> The science did not change at all. Version C is not the "real" one with the others dumbed down. Precision and reach are a trade: you do not get both, so you have to choose, and the choice depends on who you are trying to reach.</p></div>
+  </section>
+
+  <section class="step" id="four">
+    <span class="num">2</span>
+    <h2>The four decisions a prompt needs</h2>
+    <p>Give a chatbot a vague brief and it returns fluent, well structured, completely empty text. These four points are what it needs from you.</p>
+    <div class="grid2">
+      <div class="card"><h3>1. Audience</h3><p>Who exactly is watching? "The public" is weak. "Parents scrolling Instagram who have never heard of my field" is a brief.</p></div>
+      <div class="card"><h3>2. The one core message</h3><p>If they remember exactly one sentence, which one? You will want three. Pick one.</p></div>
+      <div class="card"><h3>3. Format and length</h3><p>60 seconds or 5 minutes? Vertical reel or lecture slide? Voiceover over images, or you talking to camera?</p></div>
+      <div class="card"><h3>4. Tone, and what to leave out</h3><p>Light or serious? Which caveat must stay in so the video remains honest, and which details can go?</p></div>
+    </div>
+    <p>A hook (a first sentence that earns the next two seconds) and a call to action are useful extras. Add them if they fit.</p>
+  </section>
+
+  <section class="step" id="prompt">
+    <span class="num">3</span>
+    <h2>From bad prompt to good prompt</h2>
+    <div class="prompt" data-nocopy><span class="label">Weak</span>Write a video script about my research on cookstoves.</div>
+    <p>The chatbot has to guess everything, so it guesses average. You get a generic three minute explainer for nobody.</p>
+    <div class="prompt" data-nocopy><span class="label">Better</span>Write a 60 second video script for a general audience about this abstract: [abstract]</div>
+    <p>Audience and length are there. The message is not, so the result sounds right and says nothing.</p>
+    <div class="prompt"><span class="label">Good</span>I want a voiceover script for a 60 second vertical video for social media.
+
+Audience: general public, not scientists. Assume they have never heard of my field.
+
+The one thing they should remember: improved wood stoves do not protect children's lungs, only switching to clean fuel does.
+
+Tone: light and direct, like explaining it to a friend. No jargon.
+
+Start with a very strong hook so the viewer stays past the first two seconds.
+
+Keep it honest: do not claim more than the abstract supports. Keep one sentence that says what is still uncertain.
+
+Length: 140 to 160 words. Short sentences that are easy to say aloud.
+
+Here is the abstract of my work:
+"[paste your abstract]"</div>
+
+    <h3 style="margin-top:30px">Build your own</h3>
+    <p>Fill in the four points and the prompt assembles itself. Then copy it into the chatbot you use and paste your abstract at the end.</p>
+    <div class="card builder" data-out="built" data-tpl="tpl-script">
+      <label>Audience <small>who is watching?</small></label>
+      <input data-f="audience" data-empty="who is this for?" placeholder="e.g. general public who have never heard of my field">
+      <label>Core message <small>the one sentence they should remember</small></label>
+      <textarea data-f="message" data-empty="your one core message" placeholder="e.g. Improved wood stoves do not protect children's lungs, only clean fuel does."></textarea>
+      <label>Format and length</label>
+      <select data-f="format">
+        <option>voiceover script for a 60 second vertical video for social media (140 to 160 words)</option>
+        <option>script that I will say to camera myself, 45 seconds (about 110 words)</option>
+        <option>voiceover script for a 2 minute explainer video for a website (about 300 words)</option>
+        <option>voiceover script for a 30 second teaser (about 75 words)</option>
+      </select>
+      <label>Tone <small>and what to leave out</small></label>
+      <input data-f="tone" data-empty="tone" placeholder="e.g. light and direct, no jargon, no methods">
+    </div>
+    <script type="text/plain" id="tpl-script">I want a {format}.
+
+Audience: {audience}.
+
+The one thing they should remember: {message}
+
+Tone: {tone}.
+
+Start with a strong hook so the viewer stays past the first two seconds. Do not claim more than my abstract supports, and keep one sentence that says what is still uncertain. Use short sentences that are easy to say aloud.
+
+Here is the abstract of my work:
+"[paste your abstract]"</script>
+    <div class="prompt" id="built"></div>
+  </section>
+
+  <section class="step" id="judge">
+    <span class="num">4</span>
+    <h2>Judge the output like an editor</h2>
+    <p>The chatbot will always hand you something that looks like a script. Your job is to ask whether it says anything. Check the draft against your own four points.</p>
+    <div class="tablewrap"><table>
+      <tr><th>What you notice</th><th>Which point is weak</th><th>How to fix it</th></tr>
+      <tr><td>It is full of jargon</td><td>Audience</td><td>Describe the viewer more concretely. AI copies the register of your abstract unless you force it out.</td></tr>
+      <tr><td>It sounds good but says nothing</td><td>Core message</td><td>The most common failure. Write the single sentence yourself and tell the chatbot to build towards it.</td></tr>
+      <tr><td>It could be about anyone's research</td><td>Core message, or no hook</td><td>Give it one concrete detail only you know: a number, a place, a surprise.</td></tr>
+      <tr><td>It runs long</td><td>Format and length</td><td>Ask for a word count, not a duration. About 150 words is one minute.</td></tr>
+      <tr><td>It overclaims</td><td>Tone and what to leave out</td><td>Tell it which caveat must stay. Then check every claim against your own results.</td></tr>
+    </table></div>
+    <div class="note tip"><p><strong>Do not start over. Reply.</strong> Tell the chatbot what is wrong in plain words: "The hook is generic. Open with the 2.5 billion people instead." Two or three rounds usually get you there.</p></div>
+    <div class="note warn"><p><strong>The pattern to remember.</strong> AI is good at sounding like a science communicator and bad at deciding what matters. That decision is yours and cannot be outsourced. It is what scripting actually is.</p></div>
+
+    <h3 style="margin-top:30px">Check the length</h3>
+    <p>Paste your draft. Spoken at a natural pace, a minute holds about 150 words.</p>
+    <textarea class="plain" id="draft" placeholder="Paste your script here. It stays in your browser."></textarea>
+    <div class="meter"><div><b id="m-words">0</b>words</div><div><b id="m-secs">0 s</b>spoken</div><div style="align-self:end" id="m-verdict"></div></div>
+    <div class="note try"><p><strong>Read it aloud once, with a timer.</strong> Every sentence you stumble on is too long. Split it. Writing for the ear is different from writing for the page.</p></div>
+  </section>
+
+  <section class="step" id="done">
+    <span class="num">5</span>
+    <h2>Ready for the next step?</h2>
+    <ul class="check" data-final>
+      <li><label><input type="checkbox"><span>I can name my audience in one sentence.</span></label></li>
+      <li><label><input type="checkbox"><span>I wrote my core message myself, in one sentence.</span></label></li>
+      <li><label><input type="checkbox"><span>My prompt covers audience, message, format and tone.</span></label></li>
+      <li><label><input type="checkbox"><span>I checked every claim in the script against my own results.</span></label></li>
+      <li><label><input type="checkbox"><span>I read the script aloud and it fits the time.</span></label></li>
+    </ul>
+    <p class="progress" data-progress="main"></p>
+  </section>
+
+  <nav class="pager"><a href="index.html"><small>Back</small>Overview</a><a class="next" href="voice-images.html"><small>Next, workshop 2</small>Generate the voice and the images</a></nav>
+</div></main>
+<footer><div class="wrap">Video workshop series, Heidelberg Institute for Global Health, 2026.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
